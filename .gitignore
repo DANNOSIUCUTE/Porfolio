@@ -1,0 +1,21 @@
+# Build output & dependencies
+dist/
+node_modules/
+.astro/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & local overrides
+.env
+.env.*
+.vercel/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

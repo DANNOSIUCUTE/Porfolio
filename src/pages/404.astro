@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui } from '../i18n/ui';
+---
+
+<BaseLayout lang="en" title="404 — Page Not Found" hideNavLinks={true}>
+  <section class="mx-auto max-w-2xl px-5 py-20 sm:px-8 sm:py-28">
+    <p class="font-mono text-sm font-medium text-[var(--accent)]">HTTP 404</p>
+    <h1 class="mt-2 font-serif text-3xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-4xl">
+      {ui.en.notFound.title} / {ui.vi.notFound.title}
+    </h1>
+    <p class="mt-4 text-base text-[var(--ink-secondary)]">
+      {ui.en.notFound.description} {ui.vi.notFound.description}
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="/en/"
+        class="rounded border border-[var(--accent)] bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white no-underline transition-colors hover:bg-[var(--accent-hover)]"
+      >
+        {ui.en.notFound.goEn}
+      </a>
+      <a
+        href="/vi/"
+        class="rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-sm font-medium text-[var(--ink-primary)] no-underline transition-colors hover:border-[var(--accent)]"
+      >
+        {ui.vi.notFound.goVi}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

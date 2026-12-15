@@ -1,0 +1,41 @@
+---
+import { ArrowUpRight } from 'lucide-astro';
+import type { Lang } from '../i18n/ui';
+import { getMitreInfo } from '../data/mitre';
+
+interface Props {
+  id: string;
+  lang: Lang;
+}
+
+const { id, lang } = Astro.props;
+const info = getMitreInfo(id, lang);
+const openHint = lang === 'vi' ? 'Bấm để mở trên attack.mitre.org' : 'Open on attack.mitre.org';
+---
+
+<span class="group/mitre relative inline-flex">
+  <a
+    href={info.url}
+    target="_blank"
+    rel="noopener noreferrer"
+    title={`${info.id} — ${info.name}`}
+    aria-label={`${info.id}: ${info.name} (${openHint})`}
+    class="inline-flex items-center gap-1 rounded border border-[var(--border-hairline)] bg-[var(--accent-wash)] px-2 py-0.5 font-mono text-xs font-medium text-[var(--accent)] no-underline transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white focus-visible:border-[var(--accent)] focus-visible:bg-[var(--accent)] focus-visible:text-white"
+  >
+    <span>{info.id}</span>
+    <ArrowUpRight class="h-3 w-3 opacity-75" aria-hidden="true" />
+  </a>
+
+  <span
+    role="tooltip"
+    class="pointer-events-none invisible absolute bottom-full left-1/2 z-30 mb-2 w-max max-w-64 -translate-x-1/2 translate-y-1 rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-left opacity-0 shadow-md transition-all duration-150 group-hover/mitre:visible group-hover/mitre:translate-y-0 group-hover/mitre:opacity-100 group-focus-within/mitre:visible group-focus-within/mitre:translate-y-0 group-focus-within/mitre:opacity-100"
+  >
+    <span class="block font-mono text-[11px] font-semibold text-[var(--accent)]">
+      MITRE ATT&amp;CK &middot; {info.id}
+    </span>
+    <span class="mt-0.5 block text-xs leading-snug font-medium text-[var(--ink-primary)]">
+      {info.name}
+    </span>
+    <span class="mt-0.5 block text-[11px] text-[var(--ink-muted)]">{openHint}</span>
+  </span>
+</span>
