@@ -1,16 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import {
-  ArrowUpRight,
-  Award,
-  Check,
-  Copy,
-  FileDown,
-  FolderGit2,
-  Languages,
-  Mail,
-  Phone,
-} from 'lucide-astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MitreBadge from '../../components/MitreBadge.astro';
 import { ui, type Lang, type ReportCategory } from '../../i18n/ui';
@@ -31,32 +20,33 @@ const presentCategories = Array.from(
   new Set(reports.map((entry) => entry.data.category))
 ) as ReportCategory[];
 const filterKeys = ['all', ...presentCategories] as const;
+
+const modulesToggleLabel =
+  lang === 'vi'
+    ? 'Xem chi tiết 9 học phần (đã xong 5)'
+    : 'View all 9 modules (5 completed)';
 ---
 
 <BaseLayout lang={lang}>
-  <div class="mx-auto max-w-5xl px-5 sm:px-8">
-    {/* Editorial Hero */}
+  <div class="mx-auto max-w-4xl px-5 sm:px-8">
+    {/* Hero */}
     <section class="border-b border-[var(--border-hairline)] pt-12 pb-12 sm:pt-16 sm:pb-14">
-      <div class="space-y-6">
-        <div class="flex flex-wrap items-center gap-3">
-          <span
-            class="inline-flex items-center gap-2 rounded border border-[var(--border-hairline)] bg-[var(--status-ok-wash)] px-2.5 py-1 text-xs font-medium text-[var(--status-ok)]"
-          >
-            <span class="h-1.5 w-1.5 rounded-full bg-[var(--status-ok)]" aria-hidden="true"></span>
-            {pickText(profile.availability, lang)}
-          </span>
-        </div>
+      <div class="space-y-5">
+        <p class="inline-flex items-center gap-2 text-xs font-medium text-[var(--status-ok)]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--status-ok)]" aria-hidden="true"></span>
+          <span>{pickText(profile.availability, lang)}</span>
+        </p>
 
-        <div class="space-y-2.5">
-          <h1 class="font-serif text-4xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-5xl">
+        <div class="space-y-2">
+          <h1 class="text-3xl font-bold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
             {displayName}
           </h1>
-          <p class="text-lg font-medium text-[var(--accent)] sm:text-xl">
+          <p class="text-base font-medium text-[var(--accent)] sm:text-lg">
             {pickText(profile.roleTitle, lang)}
           </p>
         </div>
 
-        <p class="max-w-2xl text-base leading-relaxed text-[var(--ink-secondary)]">
+        <p class="max-w-[65ch] text-[0.95rem] leading-relaxed text-[var(--ink-secondary)] sm:text-base">
           {pickText(profile.executiveSummary, lang)}
         </p>
 
@@ -65,19 +55,17 @@ const filterKeys = ['all', ...presentCategories] as const;
           <a
             href={profile.cvPaths.en}
             download={profile.cvDownloadNames.en}
-            class="inline-flex items-center gap-2 rounded border border-[var(--accent)] bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white no-underline transition-colors hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)]"
+            class="inline-flex items-center rounded border border-[var(--accent)] bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white no-underline transition-colors hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)]"
           >
-            <FileDown class="h-4 w-4" aria-hidden="true" />
-            <span>{t.hero.downloadCvEn}</span>
+            {t.hero.downloadCvEn}
           </a>
 
           <a
             href={profile.cvPaths.vi}
             download={profile.cvDownloadNames.vi}
-            class="inline-flex items-center gap-2 rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-sm font-medium text-[var(--ink-primary)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            class="inline-flex items-center rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-sm font-medium text-[var(--ink-primary)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
-            <FileDown class="h-4 w-4" aria-hidden="true" />
-            <span>{t.hero.downloadCvVi}</span>
+            {t.hero.downloadCvVi}
           </a>
 
           <button
@@ -85,9 +73,8 @@ const filterKeys = ['all', ...presentCategories] as const;
             data-copy-email={profile.email}
             data-label-default={t.hero.copyEmail}
             data-label-copied={t.hero.copied}
-            class="inline-flex cursor-pointer items-center gap-2 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            class="inline-flex cursor-pointer items-center rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
           >
-            <Copy class="h-4 w-4" aria-hidden="true" />
             <span data-copy-label>{t.hero.copyEmail}</span>
           </button>
 
@@ -95,15 +82,14 @@ const filterKeys = ['all', ...presentCategories] as const;
             href={profile.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 pl-1 text-sm font-medium text-[var(--ink-secondary)] underline decoration-[var(--border-strong)] transition-colors hover:text-[var(--accent)]"
+            class="pl-1 text-sm font-medium text-[var(--ink-secondary)] underline decoration-[var(--border-strong)] transition-colors hover:text-[var(--accent)]"
           >
-            <span>{t.hero.github}</span>
-            <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+            {t.hero.github}
           </a>
         </div>
       </div>
 
-      {/* 4-Column Hairline Metadata Ledger */}
+      {/* 4-Column Metadata Strip */}
       <dl class="mt-10 grid grid-cols-1 gap-5 border-t border-[var(--border-hairline)] pt-6 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <dt class="text-xs font-medium text-[var(--ink-muted)]">{t.hero.metaTargetRole}</dt>
@@ -134,73 +120,61 @@ const filterKeys = ['all', ...presentCategories] as const;
 
     {/* Experience */}
     <section id="experience" class="scroll-mt-20 border-b border-[var(--border-hairline)] py-14">
-      <div class="space-y-2">
-        <h2 class="font-serif text-2xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-3xl">
+      <div class="space-y-1.5">
+        <h2 class="text-2xl font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
           {t.experienceSection.heading}
         </h2>
-        <p class="max-w-2xl text-sm text-[var(--ink-secondary)] sm:text-base">
+        <p class="max-w-2xl text-sm text-[var(--ink-secondary)]">
           {t.experienceSection.lead}
         </p>
       </div>
 
-      <div class="mt-8 space-y-6">
+      <div class="mt-8 divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)]">
         {
           profile.experience.map((item) => (
-            <article class="rounded border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-6">
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <div>
-                  <h3 class="font-serif text-xl font-semibold text-[var(--ink-primary)]">
-                    {pickText(item.role, lang)} — {item.company}
-                  </h3>
-                  <p class="mt-1 text-sm font-medium text-[var(--accent)]">
-                    {item.projectTitle}
-                    {item.website && (
-                      <>
-                        {' · '}
-                        <a
-                          href={item.website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="inline-flex items-center gap-0.5 underline decoration-[var(--border-strong)] hover:text-[var(--accent-hover)]"
-                        >
-                          <span>{item.website.replace(/^https?:\/\//, '')}</span>
-                          <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                      </>
-                    )}
-                  </p>
-                </div>
-
-                <span class="tabular-nums font-mono text-xs text-[var(--ink-muted)]">
+            <article class="grid grid-cols-1 gap-4 pt-7 md:grid-cols-12 md:gap-8">
+              <div class="space-y-1 md:col-span-3">
+                <p class="tabular-nums font-mono text-xs text-[var(--ink-muted)]">
                   {item.period}
-                </span>
+                </p>
+                {item.website && (
+                  <p>
+                    <a
+                      href={item.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-xs font-medium text-[var(--accent)] underline decoration-[var(--border-strong)] hover:text-[var(--accent-hover)]"
+                    >
+                      {item.website.replace(/^https?:\/\//, '')}
+                    </a>
+                  </p>
+                )}
               </div>
 
-              <p class="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--ink-secondary)]">
-                {pickText(item.description, lang)}
-              </p>
+              <div class="space-y-3 md:col-span-9">
+                <div>
+                  <h3 class="text-lg font-semibold tracking-tight text-[var(--ink-primary)]">
+                    {pickText(item.role, lang)} — {item.company}
+                  </h3>
+                  <p class="text-sm font-medium text-[var(--accent)]">{item.projectTitle}</p>
+                </div>
 
-              <ul class="mt-4 space-y-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                {item.highlights.map((bullet) => (
-                  <li class="flex items-start gap-2.5">
-                    <Check
-                      class="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
-                      aria-hidden="true"
-                    />
-                    <span>{pickText(bullet, lang)}</span>
-                  </li>
-                ))}
-              </ul>
+                <p class="max-w-[64ch] text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {pickText(item.description, lang)}
+                </p>
 
-              <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--border-hairline)] pt-4">
-                <span class="text-xs font-medium text-[var(--ink-muted)]">
-                  {t.experienceSection.techStackLabel}:
-                </span>
-                {item.techStack.map((tech) => (
-                  <span class="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-xs font-medium text-[var(--ink-secondary)]">
-                    {tech}
-                  </span>
-                ))}
+                <ul class="list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-[var(--ink-secondary)] marker:text-[var(--border-strong)]">
+                  {item.highlights.map((bullet) => (
+                    <li>{pickText(bullet, lang)}</li>
+                  ))}
+                </ul>
+
+                <p class="pt-1 text-xs text-[var(--ink-muted)]">
+                  <span class="font-medium text-[var(--ink-secondary)]">
+                    {t.experienceSection.techStackLabel}:
+                  </span>{' '}
+                  {item.techStack.join(' · ')}
+                </p>
               </div>
             </article>
           ))
@@ -210,12 +184,12 @@ const filterKeys = ['all', ...presentCategories] as const;
 
     {/* Projects & Technical Reports */}
     <section id="reports" class="scroll-mt-20 border-b border-[var(--border-hairline)] py-14">
-      <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-        <div class="space-y-2">
-          <h2 class="font-serif text-2xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-3xl">
+      <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div class="space-y-1.5">
+          <h2 class="text-2xl font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
             {t.reportsSection.heading}
           </h2>
-          <p class="max-w-2xl text-sm text-[var(--ink-secondary)] sm:text-base">
+          <p class="max-w-xl text-sm text-[var(--ink-secondary)]">
             {t.reportsSection.lead}
           </p>
         </div>
@@ -239,8 +213,8 @@ const filterKeys = ['all', ...presentCategories] as const;
         }
       </div>
 
-      {/* Horizontal Editorial List */}
-      <div class="mt-8 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
+      {/* Left-Rail Horizontal Rows */}
+      <div class="mt-8 divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)]">
         {
           reports.map((entry) => {
             const reportHref = `/${lang}/reports/${entry.data.slugKey}`;
@@ -249,30 +223,23 @@ const filterKeys = ['all', ...presentCategories] as const;
               <article
                 data-report-item
                 data-category={entry.data.category}
-                class="group py-6 transition-colors"
+                class="group py-7 first:pt-7 last:pb-0"
               >
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-6">
-                  {/* Left Metadata Column */}
-                  <div class="flex flex-row flex-wrap items-center gap-2.5 md:col-span-3 md:flex-col md:items-start md:gap-1.5">
+                <div class="grid grid-cols-1 gap-3 md:grid-cols-12 md:gap-8">
+                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 md:col-span-3 md:flex-col">
                     <time
                       datetime={entry.data.date}
                       class="tabular-nums font-mono text-xs text-[var(--ink-muted)]"
                     >
                       {entry.data.date}
                     </time>
-                    <span class="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-xs font-medium text-[var(--ink-secondary)]">
+                    <span class="text-xs font-medium text-[var(--ink-secondary)]">
                       {categoryLabel}
                     </span>
-                    {entry.data.isSample && (
-                      <span class="rounded border border-[var(--sample-border)] bg-[var(--sample-bg)] px-2 py-0.5 text-xs font-medium text-[var(--sample-ink)]">
-                        {t.reportsSection.sampleBadge}
-                      </span>
-                    )}
                   </div>
 
-                  {/* Right Content Column */}
-                  <div class="space-y-3 md:col-span-9">
-                    <h3 class="font-serif text-xl font-semibold leading-snug text-[var(--ink-primary)]">
+                  <div class="space-y-2.5 md:col-span-9">
+                    <h3 class="text-lg font-semibold leading-snug tracking-tight text-[var(--ink-primary)]">
                       <a
                         href={reportHref}
                         class="text-inherit no-underline transition-colors group-hover:text-[var(--accent)]"
@@ -287,41 +254,38 @@ const filterKeys = ['all', ...presentCategories] as const;
                       </p>
                     )}
 
-                    <p class="max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    <p class="max-w-[64ch] text-sm leading-relaxed text-[var(--ink-secondary)]">
                       {entry.data.summary}
+                    </p>
+
+                    <p class="text-xs text-[var(--ink-muted)]">
+                      {entry.data.tools.join(' · ')}
                     </p>
 
                     <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
                       <div class="flex flex-wrap items-center gap-1.5">
-                        {entry.data.tools.map((tool) => (
-                          <span class="rounded border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2 py-0.5 text-xs text-[var(--ink-secondary)]">
-                            {tool}
-                          </span>
-                        ))}
                         {entry.data.mitre.map((tid) => (
                           <MitreBadge id={tid} lang={lang} />
                         ))}
                       </div>
 
-                      <div class="flex items-center gap-4">
+                      <div class="flex items-center gap-4 text-xs">
                         {entry.data.repoUrl && (
                           <a
                             href={entry.data.repoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-secondary)] underline decoration-[var(--border-strong)] transition-colors hover:text-[var(--accent)]"
+                            class="font-medium text-[var(--ink-secondary)] underline decoration-[var(--border-strong)] transition-colors hover:text-[var(--accent)]"
                           >
-                            <span>{t.reportsSection.viewRepo}</span>
-                            <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+                            {t.reportsSection.viewRepo}
                           </a>
                         )}
 
                         <a
                           href={reportHref}
-                          class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] no-underline transition-colors hover:text-[var(--accent-hover)]"
+                          class="font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/40 transition-colors hover:text-[var(--accent-hover)]"
                         >
-                          <span>{t.reportsSection.readReport}</span>
-                          <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+                          {t.reportsSection.readReport}
                         </a>
                       </div>
                     </div>
@@ -336,34 +300,33 @@ const filterKeys = ['all', ...presentCategories] as const;
 
     {/* Credentials, Languages & Repositories */}
     <section id="credentials" class="scroll-mt-20 border-b border-[var(--border-hairline)] py-14">
-      <div class="space-y-2">
-        <h2 class="font-serif text-2xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-3xl">
+      <div class="space-y-1.5">
+        <h2 class="text-2xl font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
           {t.credentialsSection.heading}
         </h2>
-        <p class="max-w-2xl text-sm text-[var(--ink-secondary)] sm:text-base">
+        <p class="max-w-2xl text-sm text-[var(--ink-secondary)]">
           {t.credentialsSection.lead}
         </p>
       </div>
 
-      <div class="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12">
-        {/* Left: Certifications & Progress */}
-        <div class="space-y-5 lg:col-span-7">
-          <h3 class="flex items-center gap-2 text-sm font-semibold text-[var(--ink-primary)]">
-            <Award class="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-            <span>{t.credentialsSection.certsHeading}</span>
+      <div class="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        {/* Left: Certifications */}
+        <div class="space-y-4 lg:col-span-7">
+          <h3 class="text-sm font-semibold text-[var(--ink-primary)]">
+            {t.credentialsSection.certsHeading}
           </h3>
 
-          <div class="space-y-4">
+          <div class="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
             {
               profile.certifications.map((cert) => {
                 const percent = cert.progress
                   ? Math.round((cert.progress.completed / cert.progress.total) * 100)
                   : null;
                 return (
-                  <div class="rounded border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5">
-                    <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div class="py-5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
                       <div>
-                        <h4 class="font-serif text-lg font-semibold text-[var(--ink-primary)]">
+                        <h4 class="text-base font-semibold text-[var(--ink-primary)]">
                           {cert.title}
                         </h4>
                         <p class="text-xs text-[var(--ink-muted)]">
@@ -373,12 +336,12 @@ const filterKeys = ['all', ...presentCategories] as const;
 
                       <span
                         class:list={[
-                          'rounded border px-2.5 py-0.5 text-xs font-medium',
+                          'text-xs font-semibold',
                           cert.status === 'in-progress'
-                            ? 'border-[var(--accent)]/30 bg-[var(--accent-wash)] text-[var(--accent)]'
+                            ? 'text-[var(--accent)]'
                             : cert.status === 'completed'
-                              ? 'border-[var(--status-ok)]/30 bg-[var(--status-ok-wash)] text-[var(--status-ok)]'
-                              : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]',
+                              ? 'text-[var(--status-ok)]'
+                              : 'text-[var(--ink-muted)]',
                         ]}
                       >
                         {t.credentialsSection.statusLabels[cert.status]}
@@ -386,9 +349,9 @@ const filterKeys = ['all', ...presentCategories] as const;
                     </div>
 
                     {cert.progress && percent !== null && (
-                      <div class="mt-4 space-y-1.5">
+                      <div class="mt-3 space-y-1.5">
                         <div class="flex items-center justify-between text-xs">
-                          <span class="font-medium text-[var(--ink-secondary)]">
+                          <span class="text-[var(--ink-secondary)]">
                             {lang === 'vi' ? 'Tiến độ hoàn thành' : 'Completion progress'}
                           </span>
                           <span class="tabular-nums font-mono font-medium text-[var(--ink-primary)]">
@@ -396,7 +359,7 @@ const filterKeys = ['all', ...presentCategories] as const;
                           </span>
                         </div>
                         <div
-                          class="h-2 w-full overflow-hidden rounded-full bg-[var(--bg-surface)]"
+                          class="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface)]"
                           role="progressbar"
                           aria-valuenow={cert.progress.completed}
                           aria-valuemin={0}
@@ -411,40 +374,39 @@ const filterKeys = ['all', ...presentCategories] as const;
                       </div>
                     )}
 
-                    <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                       {pickText(cert.summary, lang)}
                     </p>
 
                     {cert.completedModules && cert.remainingModules && (
-                      <div class="mt-4 grid grid-cols-1 gap-4 border-t border-[var(--border-hairline)] pt-4 sm:grid-cols-2">
-                        <div>
-                          <p class="text-xs font-semibold text-[var(--status-ok)]">
-                            {t.credentialsSection.modulesCompleted}
-                          </p>
-                          <ul class="mt-2 space-y-1 text-xs text-[var(--ink-secondary)]">
-                            {cert.completedModules.map((m) => (
-                              <li class="flex items-start gap-1.5">
-                                <Check
-                                  class="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--status-ok)]"
-                                  aria-hidden="true"
-                                />
-                                <span>{pickText(m, lang)}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                      <details class="mt-3 text-xs">
+                        <summary class="cursor-pointer font-medium text-[var(--accent)] select-none hover:text-[var(--accent-hover)]">
+                          {modulesToggleLabel}
+                        </summary>
+                        <div class="mt-3 grid grid-cols-1 gap-4 border-t border-[var(--border-hairline)] pt-3 sm:grid-cols-2">
+                          <div>
+                            <p class="font-semibold text-[var(--status-ok)]">
+                              {t.credentialsSection.modulesCompleted}
+                            </p>
+                            <ul class="mt-1.5 list-disc space-y-1 pl-4 text-[var(--ink-secondary)] marker:text-[var(--status-ok)]">
+                              {cert.completedModules.map((m) => (
+                                <li>{pickText(m, lang)}</li>
+                              ))}
+                            </ul>
+                          </div>
 
-                        <div>
-                          <p class="text-xs font-semibold text-[var(--ink-muted)]">
-                            {t.credentialsSection.modulesRemaining}
-                          </p>
-                          <ul class="mt-2 space-y-1 text-xs text-[var(--ink-muted)]">
-                            {cert.remainingModules.map((m) => (
-                              <li>{pickText(m, lang)}</li>
-                            ))}
-                          </ul>
+                          <div>
+                            <p class="font-semibold text-[var(--ink-muted)]">
+                              {t.credentialsSection.modulesRemaining}
+                            </p>
+                            <ul class="mt-1.5 list-disc space-y-1 pl-4 text-[var(--ink-muted)] marker:text-[var(--border-strong)]">
+                              {cert.remainingModules.map((m) => (
+                                <li>{pickText(m, lang)}</li>
+                              ))}
+                            </ul>
+                          </div>
                         </div>
-                      </div>
+                      </details>
                     )}
                   </div>
                 );
@@ -453,74 +415,59 @@ const filterKeys = ['all', ...presentCategories] as const;
           </div>
         </div>
 
-        {/* Right: Languages, Soft Skills & Verified Repositories */}
-        <div class="space-y-6 lg:col-span-5">
-          <div class="space-y-4">
-            <h3 class="flex items-center gap-2 text-sm font-semibold text-[var(--ink-primary)]">
-              <Languages class="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-              <span>{t.credentialsSection.languagesHeading}</span>
+        {/* Right: Languages, Soft Skills & GitHub Repositories */}
+        <div class="space-y-8 lg:col-span-5">
+          <div>
+            <h3 class="text-sm font-semibold text-[var(--ink-primary)]">
+              {t.credentialsSection.languagesHeading}
             </h3>
 
-            <div class="rounded border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5">
-              <dl class="space-y-3">
-                {
-                  profile.languages.map((item) => (
-                    <div class="flex items-baseline justify-between gap-4 border-b border-[var(--border-hairline)] pb-2.5 last:border-b-0 last:pb-0">
-                      <dt class="text-sm font-semibold text-[var(--ink-primary)]">
-                        {pickText(item.name, lang)}
-                      </dt>
-                      <dd class="text-xs font-medium text-[var(--ink-secondary)]">
-                        {pickText(item.level, lang)}
-                      </dd>
-                    </div>
-                  ))
-                }
-              </dl>
+            <dl class="mt-4 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
+              {
+                profile.languages.map((item) => (
+                  <div class="flex items-baseline justify-between gap-4 py-2.5">
+                    <dt class="text-sm font-medium text-[var(--ink-primary)]">
+                      {pickText(item.name, lang)}
+                    </dt>
+                    <dd class="text-xs text-[var(--ink-secondary)]">
+                      {pickText(item.level, lang)}
+                    </dd>
+                  </div>
+                ))
+              }
+            </dl>
 
-              <div class="mt-4 border-t border-[var(--border-hairline)] pt-4">
-                <p class="text-xs font-semibold text-[var(--ink-muted)]">
-                  {t.credentialsSection.softSkillsLabel}
-                </p>
-                <ul class="mt-2 space-y-1.5 text-xs text-[var(--ink-secondary)]">
-                  {
-                    profile.softSkills.map((skill) => (
-                      <li class="flex items-start gap-2">
-                        <Check
-                          class="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
-                          aria-hidden="true"
-                        />
-                        <span>{pickText(skill, lang)}</span>
-                      </li>
-                    ))
-                  }
-                </ul>
-              </div>
+            <div class="mt-5">
+              <p class="text-xs font-semibold text-[var(--ink-muted)]">
+                {t.credentialsSection.softSkillsLabel}
+              </p>
+              <ul class="mt-2 list-disc space-y-1 pl-4 text-sm text-[var(--ink-secondary)] marker:text-[var(--border-strong)]">
+                {profile.softSkills.map((skill) => <li>{pickText(skill, lang)}</li>)}
+              </ul>
             </div>
           </div>
 
-          <div class="space-y-3">
-            <h4 class="flex items-center gap-2 text-xs font-semibold text-[var(--ink-muted)]">
-              <FolderGit2 class="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-              <span>{t.credentialsSection.reposLabel}</span>
-            </h4>
+          <div>
+            <h3 class="text-sm font-semibold text-[var(--ink-primary)]">
+              {t.credentialsSection.reposLabel}
+            </h3>
 
-            <div class="divide-y divide-[var(--border-hairline)] rounded border border-[var(--border-hairline)] bg-[var(--bg-elevated)]">
+            <div class="mt-3 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
               {
                 profile.repositories.map((repo) => (
-                  <div class="p-4">
-                    <div class="flex items-center justify-between gap-2">
+                  <div class="py-3.5">
+                    <div class="flex items-baseline justify-between gap-2">
                       <a
                         href={repo.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 font-medium text-[var(--ink-primary)] no-underline transition-colors hover:text-[var(--accent)]"
+                        class="text-sm font-semibold text-[var(--ink-primary)] underline decoration-[var(--border-strong)] transition-colors hover:text-[var(--accent)]"
                       >
-                        <span>{repo.name}</span>
-                        <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+                        {repo.name}
                       </a>
                       <span class="font-mono text-xs text-[var(--ink-muted)]">{repo.owner}</span>
                     </div>
-                    <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    <p class="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
                       {pickText(repo.focus, lang)}
                     </p>
                   </div>
@@ -534,11 +481,11 @@ const filterKeys = ['all', ...presentCategories] as const;
 
     {/* Technical Capabilities */}
     <section id="skills" class="scroll-mt-20 border-b border-[var(--border-hairline)] py-14">
-      <div class="space-y-2">
-        <h2 class="font-serif text-2xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-3xl">
+      <div class="space-y-1.5">
+        <h2 class="text-2xl font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
           {t.skillsSection.heading}
         </h2>
-        <p class="max-w-2xl text-sm text-[var(--ink-secondary)] sm:text-base">
+        <p class="max-w-2xl text-sm text-[var(--ink-secondary)]">
           {t.skillsSection.lead}
         </p>
       </div>
@@ -546,16 +493,12 @@ const filterKeys = ['all', ...presentCategories] as const;
       <dl class="mt-8 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
         {
           profile.skillDomains.map((group) => (
-            <div class="grid grid-cols-1 gap-3 py-5 sm:grid-cols-12 sm:gap-6">
-              <dt class="text-sm font-semibold text-[var(--ink-primary)] sm:col-span-4">
+            <div class="grid grid-cols-1 gap-2 py-4 md:grid-cols-12 md:gap-8">
+              <dt class="text-sm font-semibold text-[var(--ink-primary)] md:col-span-4">
                 {pickText(group.domain, lang)}
               </dt>
-              <dd class="flex flex-wrap gap-2 sm:col-span-8">
-                {group.items.map((item) => (
-                  <span class="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)]">
-                    {item}
-                  </span>
-                ))}
+              <dd class="text-sm leading-relaxed text-[var(--ink-secondary)] md:col-span-8">
+                {group.items.join(' · ')}
               </dd>
             </div>
           ))
@@ -565,34 +508,37 @@ const filterKeys = ['all', ...presentCategories] as const;
 
     {/* Education */}
     <section id="education" class="scroll-mt-20 border-b border-[var(--border-hairline)] py-14">
-      <h2 class="font-serif text-2xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-3xl">
+      <h2 class="text-2xl font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
         {t.educationSection.heading}
       </h2>
 
-      <div class="mt-6 space-y-6">
+      <div class="mt-6 divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)]">
         {
           profile.education.map((edu) => (
-            <div class="rounded border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-6">
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 class="font-serif text-xl font-semibold text-[var(--ink-primary)]">
-                  {pickText(edu.institution, lang)}
-                </h3>
-                <span class="tabular-nums font-mono text-xs text-[var(--ink-muted)]">
-                  {edu.period}
-                </span>
+            <div class="grid grid-cols-1 gap-4 pt-6 md:grid-cols-12 md:gap-8">
+              <div class="space-y-1 md:col-span-3">
+                <p class="tabular-nums font-mono text-xs text-[var(--ink-muted)]">{edu.period}</p>
+                {edu.gpa && (
+                  <p class="tabular-nums font-mono text-xs font-medium text-[var(--accent)]">
+                    {edu.gpa}
+                  </p>
+                )}
               </div>
 
-              <p class="mt-1 text-sm font-medium text-[var(--accent)]">
-                {pickText(edu.degree, lang)}
-                {edu.gpa ? ` · ${edu.gpa}` : ''}
-              </p>
-
-              <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                <span class="font-semibold text-[var(--ink-primary)]">
-                  {t.educationSection.courseworkLabel}:{' '}
-                </span>
-                {pickText(edu.coursework, lang)}
-              </p>
+              <div class="space-y-2 md:col-span-9">
+                <h3 class="text-lg font-semibold text-[var(--ink-primary)]">
+                  {pickText(edu.institution, lang)}
+                </h3>
+                <p class="text-sm font-medium text-[var(--ink-secondary)]">
+                  {pickText(edu.degree, lang)}
+                </p>
+                <p class="max-w-[65ch] text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  <span class="font-medium text-[var(--ink-primary)]">
+                    {t.educationSection.courseworkLabel}:{' '}
+                  </span>
+                  {pickText(edu.coursework, lang)}
+                </p>
+              </div>
             </div>
           ))
         }
@@ -601,87 +547,79 @@ const filterKeys = ['all', ...presentCategories] as const;
 
     {/* Direct Contact */}
     <section id="contact" class="scroll-mt-20 py-14">
-      <div class="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8">
-        <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
-          <div class="space-y-3 md:col-span-7">
-            <h2 class="font-serif text-2xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-3xl">
-              {t.contactSection.heading}
-            </h2>
-            <p class="max-w-lg text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-              {t.contactSection.lead}
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
+        <div class="space-y-3 md:col-span-7">
+          <h2 class="text-2xl font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
+            {t.contactSection.heading}
+          </h2>
+          <p class="max-w-lg text-sm leading-relaxed text-[var(--ink-secondary)]">
+            {t.contactSection.lead}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href={`mailto:${profile.email}`}
+              class="inline-flex items-center rounded border border-[var(--accent)] bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white no-underline transition-colors hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)]"
+            >
+              {profile.email}
+            </a>
+
+            <button
+              type="button"
+              data-copy-email={profile.email}
+              data-label-default={t.hero.copyEmail}
+              data-label-copied={t.hero.copied}
+              class="inline-flex cursor-pointer items-center rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-2 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              <span data-copy-label>{t.hero.copyEmail}</span>
+            </button>
+
+            <a
+              href={`tel:${profile.phoneRaw}`}
+              class="tabular-nums inline-flex items-center rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-medium text-[var(--ink-primary)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              {profile.phoneDisplay}
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-4 border-t border-[var(--border-hairline)] pt-6 md:col-span-5 md:border-t-0 md:border-l md:pt-0 md:pl-8">
+          <div>
+            <p class="text-xs font-semibold text-[var(--ink-muted)]">
+              {t.contactSection.cvLabel}
             </p>
-
-            <div class="flex flex-wrap items-center gap-3 pt-2">
+            <div class="mt-2 flex flex-wrap gap-4 text-sm font-medium">
               <a
-                href={`mailto:${profile.email}`}
-                class="inline-flex items-center gap-2 rounded border border-[var(--accent)] bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white no-underline transition-colors hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)]"
+                href={profile.cvPaths.en}
+                download={profile.cvDownloadNames.en}
+                class="text-[var(--ink-primary)] underline decoration-[var(--border-strong)] hover:text-[var(--accent)]"
               >
-                <Mail class="h-4 w-4" aria-hidden="true" />
-                <span>{profile.email}</span>
+                {t.hero.downloadCvEn}
               </a>
-
-              <button
-                type="button"
-                data-copy-email={profile.email}
-                data-label-default={t.hero.copyEmail}
-                data-label-copied={t.hero.copied}
-                class="inline-flex cursor-pointer items-center gap-2 rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-2 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-              >
-                <Copy class="h-4 w-4" aria-hidden="true" />
-                <span data-copy-label>{t.hero.copyEmail}</span>
-              </button>
-
               <a
-                href={`tel:${profile.phoneRaw}`}
-                class="inline-flex items-center gap-2 rounded border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3.5 py-2 text-sm font-medium text-[var(--ink-primary)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                href={profile.cvPaths.vi}
+                download={profile.cvDownloadNames.vi}
+                class="text-[var(--ink-primary)] underline decoration-[var(--border-strong)] hover:text-[var(--accent)]"
               >
-                <Phone class="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                <span class="tabular-nums">{profile.phoneDisplay}</span>
+                {t.hero.downloadCvVi}
               </a>
             </div>
           </div>
 
-          <div class="space-y-4 border-t border-[var(--border-hairline)] pt-6 md:col-span-5 md:border-t-0 md:border-l md:pt-0 md:pl-8">
-            <div>
-              <p class="text-xs font-semibold text-[var(--ink-muted)]">
-                {t.contactSection.cvLabel}
-              </p>
-              <div class="mt-2 flex flex-wrap gap-3 text-sm font-medium">
-                <a
-                  href={profile.cvPaths.en}
-                  download={profile.cvDownloadNames.en}
-                  class="inline-flex items-center gap-1.5 text-[var(--ink-primary)] underline decoration-[var(--border-strong)] hover:text-[var(--accent)]"
-                >
-                  <FileDown class="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{t.hero.downloadCvEn}</span>
-                </a>
-                <a
-                  href={profile.cvPaths.vi}
-                  download={profile.cvDownloadNames.vi}
-                  class="inline-flex items-center gap-1.5 text-[var(--ink-primary)] underline decoration-[var(--border-strong)] hover:text-[var(--accent)]"
-                >
-                  <FileDown class="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{t.hero.downloadCvVi}</span>
-                </a>
-              </div>
-            </div>
-
-            <div>
-              <p class="text-xs font-semibold text-[var(--ink-muted)]">
-                {t.contactSection.profilesLabel}
-              </p>
-              <div class="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium">
-                <a
-                  href={profile.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 text-[var(--ink-secondary)] underline decoration-[var(--border-strong)] hover:text-[var(--accent)]"
-                >
-                  <span>github.com/DANNOSIUCUTE</span>
-                  <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
+          <div>
+            <p class="text-xs font-semibold text-[var(--ink-muted)]">
+              {t.contactSection.profilesLabel}
+            </p>
+            <p class="mt-2 text-sm font-medium">
+              <a
+                href={profile.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[var(--ink-secondary)] underline decoration-[var(--border-strong)] hover:text-[var(--accent)]"
+              >
+                github.com/DANNOSIUCUTE
+              </a>
+            </p>
           </div>
         </div>
       </div>

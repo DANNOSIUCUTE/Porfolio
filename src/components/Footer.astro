@@ -1,5 +1,4 @@
 ---
-import { ArrowUp } from 'lucide-astro';
 import type { Lang } from '../i18n/ui';
 import { ui } from '../i18n/ui';
 import { pickText, profile } from '../data/profile';
@@ -14,8 +13,8 @@ const currentYear = new Date().getFullYear();
 const displayName = pickText(profile.name, lang);
 ---
 
-<footer class="mt-20 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/60">
-  <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-5 py-8 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:px-8">
+<footer class="mt-20 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/50">
+  <div class="mx-auto flex max-w-4xl flex-col items-start justify-between gap-4 px-5 py-8 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:px-8">
     <div class="space-y-1">
       <p class="font-medium text-[var(--ink-secondary)]">
         &copy; {currentYear} {displayName}
@@ -34,10 +33,9 @@ const displayName = pickText(profile.name, lang);
       </a>
       <a
         href="#top"
-        class="inline-flex items-center gap-1 text-[var(--ink-secondary)] no-underline transition-colors hover:text-[var(--accent)]"
+        class="text-[var(--ink-secondary)] no-underline transition-colors hover:text-[var(--accent)]"
       >
-        <span>{t.footer.backToTop}</span>
-        <ArrowUp class="h-3.5 w-3.5" aria-hidden="true" />
+        {t.footer.backToTop}
       </a>
     </div>
   </div>

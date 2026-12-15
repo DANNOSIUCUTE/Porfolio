@@ -1,5 +1,5 @@
 ---
-import { Menu, Moon, ShieldCheck, Sun } from 'lucide-astro';
+import { Menu, Moon, Sun } from 'lucide-astro';
 import type { Lang } from '../i18n/ui';
 import { getAlternatePath, ui } from '../i18n/ui';
 import { pickText, profile } from '../data/profile';
@@ -22,13 +22,12 @@ const displayName = pickText(profile.name, lang);
   id="top"
   class="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/95 backdrop-blur-xs"
 >
-  <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+  <div class="mx-auto flex max-w-4xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
     <a
       href={homeHref}
-      class="inline-flex items-center gap-2.5 text-[var(--ink-primary)] no-underline transition-colors hover:text-[var(--accent)]"
+      class="text-base font-semibold tracking-tight text-[var(--ink-primary)] no-underline transition-colors hover:text-[var(--accent)]"
     >
-      <ShieldCheck class="h-4.5 w-4.5 text-[var(--accent)]" aria-hidden="true" />
-      <span class="font-serif text-lg font-semibold tracking-tight">{displayName}</span>
+      {displayName}
     </a>
 
     {

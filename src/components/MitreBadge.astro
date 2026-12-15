@@ -1,5 +1,4 @@
 ---
-import { ArrowUpRight } from 'lucide-astro';
 import type { Lang } from '../i18n/ui';
 import { getMitreInfo } from '../data/mitre';
 
@@ -20,10 +19,9 @@ const openHint = lang === 'vi' ? 'Bấm để mở trên attack.mitre.org' : 'Op
     rel="noopener noreferrer"
     title={`${info.id} — ${info.name}`}
     aria-label={`${info.id}: ${info.name} (${openHint})`}
-    class="inline-flex items-center gap-1 rounded border border-[var(--border-hairline)] bg-[var(--accent-wash)] px-2 py-0.5 font-mono text-xs font-medium text-[var(--accent)] no-underline transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white focus-visible:border-[var(--accent)] focus-visible:bg-[var(--accent)] focus-visible:text-white"
+    class="inline-flex items-center rounded border border-[var(--border-hairline)] bg-[var(--accent-wash)] px-2 py-0.5 font-mono text-xs font-medium text-[var(--accent)] no-underline transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white focus-visible:border-[var(--accent)] focus-visible:bg-[var(--accent)] focus-visible:text-white"
   >
-    <span>{info.id}</span>
-    <ArrowUpRight class="h-3 w-3 opacity-75" aria-hidden="true" />
+    {info.id}
   </a>
 
   <span
