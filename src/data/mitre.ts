@@ -43,6 +43,18 @@ const MITRE_TECHNIQUES: Record<string, { en: string; vi: string }> = {
     en: 'Video Capture',
     vi: 'Thu hình từ Webcam (Video Capture)',
   },
+  'T1027.003': {
+    en: 'Obfuscated Files or Information: Steganography',
+    vi: 'Che giấu dữ liệu bằng kỹ thuật Steganography',
+  },
+  T1027: {
+    en: 'Obfuscated Files or Information',
+    vi: 'Làm rối / Mã hóa tệp tin và thông tin',
+  },
+  'T1070.004': {
+    en: 'Indicator Removal: File Deletion',
+    vi: 'Xóa dấu vết tệp tin (Hard Delete / DFIR)',
+  },
 };
 
 export function getMitreInfo(id: string, lang: Lang): MitreTechniqueInfo {

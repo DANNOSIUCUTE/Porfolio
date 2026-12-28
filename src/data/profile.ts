@@ -250,6 +250,15 @@ export const profile = {
       url: 'https://github.com/DANNOSIUCUTE',
     },
     {
+      name: 'PDF-Steganography-Suite-v2',
+      owner: 'DANNOSIUCUTE/PDF-Steganography-Suite-v2',
+      focus: {
+        en: 'ISO 32000-1 PDF vault (Argon2id / AES-256-GCM) & 11-rule DFIR forensic scanner',
+        vi: 'Bộ công cụ giấu tin PDF chuẩn ISO 32000-1 (Argon2id / AES-256-GCM) & quét pháp y 11 luật DFIR',
+      },
+      url: 'https://github.com/DANNOSIUCUTE/PDF-Steganography-Suite-v2',
+    },
+    {
       name: 'DannoIDS',
       owner: 'DANNOSIUCUTE/DannoIDS',
       focus: {
