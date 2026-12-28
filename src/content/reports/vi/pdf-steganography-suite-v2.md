@@ -2,7 +2,7 @@
 lang: vi
 slugKey: pdf-steganography-suite-v2
 title: "PDF Steganography Suite v2 — Kho giấu tin & Quét pháp y PDF (DFIR)"
-summary: "Bộ công cụ Python Red + Blue nâng cấp từ đồ án HCMUS sang kiến trúc Core Library, CLI và GUI PySide6 — kết hợp giấu tin chuẩn ISO 32000-1 /PieceInfo (Argon2id, HKDF-SHA256, AES-256-GCM) cùng bộ quét pháp y PDF 11 luật phát hiện."
+summary: "Bộ công cụ Python Red + Blue nâng cấp từ đồ án HCMUS sang kiến trúc Core Library, CLI và GUI PySide6 — kết hợp giấu tin chuẩn ISO 32000-1 /PieceInfo (Argon2id, HKDF-SHA256, AES-256-GCM) cùng bộ quét pháp y PDF 11 quy tắc phát hiện DFIR."
 date: "2026-12"
 category: "security-research"
 tools:
@@ -17,7 +17,7 @@ mitre:
   - "T1070.004"
 readingTime: "6 phút đọc"
 repoUrl: "https://github.com/DANNOSIUCUTE/PDF-Steganography-Suite-v2"
-metrics: "11 Luật Pháp y DFIR · Argon2id + AES-256-GCM · Core + CLI + PySide6 GUI"
+metrics: "11 DFIR Detection Rules · Argon2id + AES-256-GCM · Core + CLI + PySide6 GUI"
 isSample: false
 featured: true
 ---
@@ -38,7 +38,7 @@ pdfstego/
 │   ├── base.py            # Strategy interface (BaseVault)
 │   └── pieceinfo.py       # ISO 32000-1 §14.5 /PieceInfo chia mảnh theo trang & Hard Delete
 ├── scanner/
-│   ├── analyzer.py        # Bộ quét pháp y PDF 11 luật (điểm rủi ro 0–100)
+│   ├── analyzer.py        # Bộ quét pháp y PDF 11 quy tắc (điểm rủi ro 0–100)
 │   └── report.py          # Xuất báo cáo JSON / Markdown / Text
 ├── cli.py                 # Giao diện dòng lệnh (hide, list, extract, delete, verify, scan)
 └── gui/
@@ -57,13 +57,13 @@ tests/                     # Bộ kiểm thử tự động bằng pytest
 | **An toàn giải nén** | Không giới hạn (lỗ hổng Zip-bomb) | `bounded_decompress` + kiểm tra toàn vẹn SHA-256 từng bản ghi |
 | **An toàn trích xuất** | Dễ bị Path Traversal | `safe_extract_path` chặn `..`, đường dẫn tuyệt đối, null byte và tên thiết bị Windows |
 | **Quản lý bản ghi** | Lấy tên từ UI string, dễ trùng tên | Định danh duy nhất bằng UUID |
-| **Phòng thủ / Pháp y** | Chưa có | Tích hợp **PDF Forensic Scanner** 11 luật bắt cả dấu vết v1 lẫn bất thường cấu trúc |
+| **Phòng thủ / Pháp y** | Chưa có | Tích hợp **PDF Forensic Scanner** 11 DFIR detection rules bắt cả dấu vết v1 lẫn bất thường cấu trúc |
 
 ## 3. Bộ quét pháp y PDF (Blue Team — Điểm rủi ro 0–100)
 
 Mô-đun `pdfstego/scanner/analyzer.py` kiểm tra byte thô, cảnh báo cấu trúc từ `libqpdf`, khóa từ điển `/Root`, độ hỗn loạn entropy và dữ liệu trong `/PieceInfo` để chấm điểm rủi ro `0–100` và xuất báo cáo JSON / Markdown / Text:
 
-| Luật phát hiện | Mức độ | Điểm | Dấu hiệu nhận diện |
+| Quy tắc phát hiện (Rule) | Mức độ | Điểm | Dấu hiệu nhận diện |
 | :--- | :--- | :---: | :--- |
 | `LEGACY_STEGO_SIGNATURE` | CRITICAL | `+50` | Chữ ký `STEGO_PDF_V1` / `STEGO_PDF_` ở byte thô hoặc stream đã giải mã |
 | `EOF_TRAILING_DATA` | HIGH / MED / LOW | `+35/+20/+10` | Dữ liệu giấu sau marker `%%EOF` cuối cùng |
