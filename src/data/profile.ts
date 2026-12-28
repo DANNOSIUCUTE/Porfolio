@@ -30,6 +30,7 @@ export interface CertificationItem {
   completedModules?: BilingualText[];
   remainingModules?: BilingualText[];
   verifyUrl?: string;
+  credlyBadgeId?: string;
 }
 
 export interface RepositoryItem {
@@ -170,7 +171,8 @@ export const profile = {
         en: 'Completed all 9 courses of the Google Cybersecurity program covering risk management, TCP/IP networks, Linux & SQL log querying, threat/vulnerability management, SIEM detection, incident response, and Python automation.',
         vi: 'Đã hoàn thành toàn bộ 9/9 học phần của chương trình Google Cybersecurity gồm quản trị rủi ro, an toàn mạng TCP/IP, truy vấn Linux & SQL, quản lý lỗ hổng, phát hiện trên SIEM, ứng phó sự cố và tự động hóa bằng Python.',
       },
-      verifyUrl: 'https://www.credly.com/earner/earned/badge/0f7d71f7-6e21-4e92-a395-e627887535c3',
+      verifyUrl: 'https://www.credly.com/badges/0f7d71f7-6e21-4e92-a395-e627887535c3/public_url',
+      credlyBadgeId: '0f7d71f7-6e21-4e92-a395-e627887535c3',
       completedModules: [
         { en: '1. Foundations of Cybersecurity', vi: '1. Foundations of Cybersecurity' },
         { en: '2. Play It Safe: Manage Security Risks', vi: '2. Play It Safe: Manage Security Risks' },
