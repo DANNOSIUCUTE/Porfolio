@@ -105,10 +105,29 @@
     });
   }
 
+  function initBackToTop() {
+    var links = document.querySelectorAll('a[href="#top"]');
+    if (!links.length) return;
+
+    links.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        var prefersReduced =
+          window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReduced ? 'auto' : 'smooth',
+        });
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initThemeToggle();
     initCopyEmail();
     initReportFilters();
     initMobileMenu();
+    initBackToTop();
   });
 })();
