@@ -34,7 +34,7 @@ export const ui = {
       copied: 'Copied',
       github: 'GitHub',
       metaTargetRole: 'Target Role',
-      metaActiveTrack: 'Active Certification',
+      metaActiveTrack: 'Certification',
       metaFocus: 'Core Focus',
       metaLocation: 'Location',
     },
@@ -91,6 +91,7 @@ export const ui = {
       },
       modulesCompleted: 'Completed modules',
       modulesRemaining: 'Remaining modules',
+      verifyCredential: 'Verify on Credly',
     },
     skillsSection: {
       heading: 'Technical Capabilities',
@@ -146,7 +147,7 @@ export const ui = {
       copied: 'Đã sao chép',
       github: 'GitHub',
       metaTargetRole: 'Vị trí mục tiêu',
-      metaActiveTrack: 'Chứng chỉ đang học',
+      metaActiveTrack: 'Chứng chỉ chuyên ngành',
       metaFocus: 'Trọng tâm kỹ thuật',
       metaLocation: 'Khu vực',
     },
@@ -202,6 +203,7 @@ export const ui = {
       },
       modulesCompleted: 'Học phần đã xong',
       modulesRemaining: 'Học phần còn lại',
+      verifyCredential: 'Xác minh trên Credly',
     },
     skillsSection: {
       heading: 'Năng lực kỹ thuật',

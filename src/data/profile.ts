@@ -29,6 +29,7 @@ export interface CertificationItem {
   summary: BilingualText;
   completedModules?: BilingualText[];
   remainingModules?: BilingualText[];
+  verifyUrl?: string;
 }
 
 export interface RepositoryItem {
@@ -88,8 +89,8 @@ export const profile = {
   } satisfies BilingualText,
 
   activeTrackShort: {
-    en: 'Google Cybersecurity · 5/9 Courses',
-    vi: 'Google Cybersecurity · 5/9 Học phần',
+    en: 'Google Cybersecurity (v.2) · Certified',
+    vi: 'Google Cybersecurity (v.2) · Đã hoàn thành',
   } satisfies BilingualText,
 
   focusShort: {
@@ -158,29 +159,24 @@ export const profile = {
   certifications: [
     {
       id: 'google-cybersecurity',
-      title: 'Google Cybersecurity Professional Certificate',
+      title: 'Google Cybersecurity Professional Certificate (v.2)',
       issuer: 'Google · Coursera',
-      status: 'in-progress',
-      progress: {
-        completed: 5,
-        total: 9,
-      },
+      status: 'completed',
       period: {
-        en: 'In Progress — 5 of 9 Courses',
-        vi: 'Đang học — 5/9 học phần',
+        en: 'Completed — 2026 (9/9 Courses)',
+        vi: 'Hoàn thành — 2026 (9/9 Học phần)',
       },
       summary: {
-        en: 'Structured SOC and defensive security curriculum covering risk management, TCP/IP networks, Linux & SQL log querying, threat/vulnerability management, SIEM detection, and Python automation.',
-        vi: 'Chương trình thực hành bài bản về quản trị rủi ro, an toàn mạng TCP/IP, truy vấn Linux & SQL, quản lý lỗ hổng, phát hiện trên SIEM và tự động hóa bằng Python.',
+        en: 'Completed all 9 courses of the Google Cybersecurity program covering risk management, TCP/IP networks, Linux & SQL log querying, threat/vulnerability management, SIEM detection, incident response, and Python automation.',
+        vi: 'Đã hoàn thành toàn bộ 9/9 học phần của chương trình Google Cybersecurity gồm quản trị rủi ro, an toàn mạng TCP/IP, truy vấn Linux & SQL, quản lý lỗ hổng, phát hiện trên SIEM, ứng phó sự cố và tự động hóa bằng Python.',
       },
+      verifyUrl: 'https://www.credly.com/earner/earned/badge/0f7d71f7-6e21-4e92-a395-e627887535c3',
       completedModules: [
         { en: '1. Foundations of Cybersecurity', vi: '1. Foundations of Cybersecurity' },
         { en: '2. Play It Safe: Manage Security Risks', vi: '2. Play It Safe: Manage Security Risks' },
         { en: '3. Connect and Protect: Networks and Network Security', vi: '3. Connect and Protect: Networks and Network Security' },
         { en: '4. Tools of the Trade: Linux and SQL', vi: '4. Tools of the Trade: Linux and SQL' },
         { en: '5. Assets, Threats, and Vulnerabilities', vi: '5. Assets, Threats, and Vulnerabilities' },
-      ],
-      remainingModules: [
         { en: '6. Sound the Alarm: Detection and Response', vi: '6. Sound the Alarm: Detection and Response' },
         { en: '7. Automate Cybersecurity Tasks with Python', vi: '7. Automate Cybersecurity Tasks with Python' },
         { en: '8. Put It to Work: Prepare for Cybersecurity Jobs', vi: '8. Put It to Work: Prepare for Cybersecurity Jobs' },
