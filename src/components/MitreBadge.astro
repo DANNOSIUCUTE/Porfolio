@@ -19,14 +19,14 @@ const openHint = lang === 'vi' ? 'Bấm để mở trên attack.mitre.org' : 'Op
     rel="noopener noreferrer"
     title={`${info.id} — ${info.name}`}
     aria-label={`${info.id}: ${info.name} (${openHint})`}
-    class="inline-flex items-center rounded border border-[var(--border-hairline)] bg-[var(--accent-wash)] px-2 py-0.5 font-mono text-xs font-medium text-[var(--accent)] no-underline transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white focus-visible:border-[var(--accent)] focus-visible:bg-[var(--accent)] focus-visible:text-white"
+    class="inline-flex items-center rounded-md border border-[var(--accent-border)] bg-[var(--accent-wash)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--accent)] no-underline transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] focus-visible:border-[var(--accent)] focus-visible:bg-[var(--accent)] focus-visible:text-[var(--accent-ink)]"
   >
     {info.id}
   </a>
 
   <span
     role="tooltip"
-    class="pointer-events-none invisible absolute bottom-full left-1/2 z-30 mb-2 w-max max-w-64 -translate-x-1/2 translate-y-1 rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-left opacity-0 shadow-md transition-all duration-150 group-hover/mitre:visible group-hover/mitre:translate-y-0 group-hover/mitre:opacity-100 group-focus-within/mitre:visible group-focus-within/mitre:translate-y-0 group-focus-within/mitre:opacity-100"
+    class="pointer-events-none invisible absolute bottom-full left-1/2 z-30 mb-2 w-max max-w-64 -translate-x-1/2 translate-y-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-raised)] px-3 py-2 text-left opacity-0 shadow-lg transition-all duration-150 group-hover/mitre:visible group-hover/mitre:translate-y-0 group-hover/mitre:opacity-100 group-focus-within/mitre:visible group-focus-within/mitre:translate-y-0 group-focus-within/mitre:opacity-100"
   >
     <span class="block font-mono text-[11px] font-semibold text-[var(--accent)]">
       MITRE ATT&amp;CK &middot; {info.id}

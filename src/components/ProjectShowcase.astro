@@ -1,0 +1,156 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Lang, ReportCategory } from '../i18n/ui';
+import { ui } from '../i18n/ui';
+import MitreBadge from './MitreBadge.astro';
+import ProjectDiagram from './ProjectDiagram.astro';
+
+interface Props {
+  lang: Lang;
+  reports: CollectionEntry<'reports'>[];
+}
+
+const { lang, reports } = Astro.props;
+const t = ui[lang];
+const presentCategories = Array.from(
+  new Set(reports.map((entry) => entry.data.category))
+) as ReportCategory[];
+const filterKeys = ['all', ...presentCategories] as const;
+---
+
+<section id="projects" class="scroll-mt-20 border-b border-[var(--border-hairline)] py-20 sm:py-24">
+  <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+    <div class="space-y-2">
+      <h2
+        class="font-bold tracking-[-0.025em] text-[var(--ink-primary)]"
+        style="font-size: clamp(1.75rem, 3vw, 2.125rem);"
+      >
+        {t.projectsSection.heading}
+      </h2>
+      <p class="max-w-2xl text-sm text-[var(--ink-secondary)] sm:text-base">
+        {t.projectsSection.lead}
+      </p>
+    </div>
+
+    {
+      presentCategories.length > 1 && (
+        <div
+          class="flex flex-wrap gap-1.5"
+          role="group"
+          aria-label={t.projectsSection.heading}
+        >
+          {filterKeys.map((key) => (
+            <button
+              type="button"
+              data-filter-btn={key}
+              aria-pressed={key === 'all' ? 'true' : 'false'}
+              class="min-h-9 cursor-pointer rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] aria-[pressed=true]:border-[var(--accent-border)] aria-[pressed=true]:bg-[var(--accent-wash)] aria-[pressed=true]:text-[var(--accent)]"
+            >
+              {t.projectsSection.filters[key]}
+            </button>
+          ))}
+        </div>
+      )
+    }
+  </div>
+
+  <div class="mt-10 space-y-6">
+    {
+      reports.map((entry, idx) => {
+        const reportHref = `/${lang}/reports/${entry.data.slugKey}`;
+        const categoryLabel = t.projectsSection.categories[entry.data.category];
+        const diagramFirst = idx % 2 === 1;
+        return (
+          <article
+            data-report-item
+            data-category={entry.data.category}
+            class="project-card p-6 sm:p-8"
+          >
+            <div class="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
+              {/* Project Content Column */}
+              <div
+                class:list={[
+                  'space-y-4 lg:col-span-7',
+                  diagramFirst ? 'lg:order-2' : 'lg:order-1',
+                ]}
+              >
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
+                  <span class="font-medium text-[var(--accent)]">{categoryLabel}</span>
+                  <span class="text-[var(--ink-muted)]">&middot;</span>
+                  <time datetime={entry.data.date} class="tabular-nums text-[var(--ink-muted)]">
+                    {entry.data.date}
+                  </time>
+                </div>
+
+                <h3
+                  class="font-semibold leading-snug tracking-[-0.02em] text-[var(--ink-primary)]"
+                  style="font-size: clamp(1.25rem, 2vw, 1.5rem);"
+                >
+                  <a
+                    href={reportHref}
+                    class="text-inherit no-underline transition-colors hover:text-[var(--accent)]"
+                  >
+                    {entry.data.title}
+                  </a>
+                </h3>
+
+                {entry.data.metrics && (
+                  <p class="tabular-nums font-mono text-xs font-medium text-[var(--ink-primary)]">
+                    {entry.data.metrics}
+                  </p>
+                )}
+
+                <p class="max-w-[60ch] text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[0.95rem]">
+                  {entry.data.summary}
+                </p>
+
+                <p class="font-mono text-xs text-[var(--ink-muted)]">
+                  {entry.data.tools.join(' · ')}
+                </p>
+
+                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  {entry.data.mitre.map((tid) => (
+                    <MitreBadge id={tid} lang={lang} />
+                  ))}
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4 pt-2 text-sm">
+                  <a
+                    href={reportHref}
+                    class="inline-flex min-h-10 items-center rounded-[var(--radius-control)] border border-[var(--accent-border)] bg-[var(--accent-wash)] px-4 py-2 text-xs font-semibold text-[var(--accent)] no-underline transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]"
+                  >
+                    {t.projectsSection.readReport}
+                  </a>
+
+                  {entry.data.repoUrl && (
+                    <a
+                      href={entry.data.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-10 items-center text-xs font-medium text-[var(--ink-secondary)] underline decoration-[var(--border-strong)] transition-colors hover:text-[var(--accent)]"
+                    >
+                      {t.projectsSection.viewRepo}
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              {/* Project Diagram Column */}
+              <figure
+                class:list={[
+                  'lg:col-span-5',
+                  diagramFirst ? 'lg:order-1' : 'lg:order-2',
+                ]}
+              >
+                <ProjectDiagram slugKey={entry.data.slugKey} lang={lang} />
+                <figcaption class="mt-2 font-mono text-[11px] text-[var(--ink-muted)]">
+                  {t.projectsSection.diagramCaption}
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>

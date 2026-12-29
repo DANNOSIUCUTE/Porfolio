@@ -12,44 +12,54 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+/* Harmonized Light Palette (opt-in toggle) */
 :root {
   color-scheme: light;
-  --bg-canvas: #FAF9F7;
-  --bg-surface: #F3F1ED;
+  --bg-canvas: #F8FAF9;
+  --bg-surface: #FFFFFF;
+  --bg-raised: #EFF4F2;
   --bg-elevated: #FFFFFF;
-  --border-hairline: #E6E3DC;
-  --border-strong: #CCC7BE;
-  --ink-primary: #17191B;
-  --ink-secondary: #4A5056;
-  --ink-muted: #6E757C;
-  --accent: #0E5A6C;
-  --accent-hover: #0A4350;
-  --accent-wash: #EAF3F5;
-  --status-ok: #1B6B46;
+  --border-hairline: #DDE5E1;
+  --border-strong: #C2D0C9;
+  --ink-primary: #11161A;
+  --ink-secondary: #435059;
+  --ink-muted: #64727C;
+  --accent: #0F6B4E;
+  --accent-hover: #0B523B;
+  --accent-ink: #FFFFFF;
+  --accent-wash: #E7F4EE;
+  --accent-border: #B9DEC9;
+  --status-ok: #157347;
   --status-ok-wash: #E6F4EC;
-  --sample-bg: #F5EFE2;
-  --sample-ink: #7A5412;
-  --sample-border: #E5D6B5;
+  --danger: #B42318;
+  --danger-wash: #FEF3F2;
+
+  --content-width: 1160px;
+  --radius-card: 12px;
+  --radius-control: 8px;
 }
 
+/* Technical x Editorial Dark Palette (default) */
 html.dark {
   color-scheme: dark;
-  --bg-canvas: #111315;
-  --bg-surface: #171A1D;
-  --bg-elevated: #1D2024;
-  --border-hairline: #262B31;
-  --border-strong: #394048;
-  --ink-primary: #ECEAE4;
-  --ink-secondary: #A6ADB5;
-  --ink-muted: #7C848D;
-  --accent: #5CB8CC;
-  --accent-hover: #7ECBE0;
-  --accent-wash: #14292F;
-  --status-ok: #4ADE80;
-  --status-ok-wash: #112A1C;
-  --sample-bg: #2A2417;
-  --sample-ink: #E6C173;
-  --sample-border: #4A3D22;
+  --bg-canvas: #080A0D;
+  --bg-surface: #11151B;
+  --bg-raised: #171D25;
+  --bg-elevated: #11151B;
+  --border-hairline: #202832;
+  --border-strong: #2E3947;
+  --ink-primary: #E9EDF2;
+  --ink-secondary: #B4BDC9;
+  --ink-muted: #89939F;
+  --accent: #B7F5D8;
+  --accent-hover: #D4FAE8;
+  --accent-ink: #08120E;
+  --accent-wash: rgba(183, 245, 216, 0.09);
+  --accent-border: rgba(183, 245, 216, 0.28);
+  --status-ok: #7CE8B5;
+  --status-ok-wash: rgba(124, 232, 181, 0.1);
+  --danger: #F08A8A;
+  --danger-wash: rgba(240, 138, 138, 0.1);
 }
 
 @layer base {
@@ -62,6 +72,12 @@ html.dark {
     -moz-osx-font-smoothing: grayscale;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
@@ -70,7 +86,7 @@ html.dark {
   }
 
   html.dark body {
-    letter-spacing: 0.005em;
+    letter-spacing: 0.004em;
     line-height: 1.7;
   }
 
@@ -105,6 +121,52 @@ html.dark {
   font-variant-numeric: tabular-nums;
 }
 
+.content-shell {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .content-shell {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Active navigation highlight (scroll-spy) */
+header nav a[data-active='true'] {
+  color: var(--accent);
+}
+
+/* Editorial project showcase card interaction */
+.project-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-raised);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
 /* Shiki dual-theme dark mode support */
 html.dark .astro-code,
 html.dark .astro-code span {
@@ -112,11 +174,11 @@ html.dark .astro-code span {
   background-color: var(--shiki-dark-bg) !important;
 }
 
-/* Prose Overrides */
+/* Prose Overrides for Technical Reports */
 .editorial-prose {
-  max-width: 68ch;
+  max-width: 70ch;
   color: var(--ink-primary);
-  --tw-prose-body: var(--ink-primary);
+  --tw-prose-body: var(--ink-secondary);
   --tw-prose-headings: var(--ink-primary);
   --tw-prose-lead: var(--ink-secondary);
   --tw-prose-links: var(--accent);
@@ -138,9 +200,9 @@ html.dark .astro-code span {
   font-family: var(--font-sans);
   font-weight: 600;
   letter-spacing: -0.02em;
-  margin-top: 2.25em;
+  margin-top: 2.35em;
   margin-bottom: 0.75em;
-  padding-bottom: 0.35em;
+  padding-bottom: 0.4em;
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -148,7 +210,7 @@ html.dark .astro-code span {
   font-family: var(--font-sans);
   font-weight: 600;
   letter-spacing: -0.015em;
-  margin-top: 1.65em;
+  margin-top: 1.7em;
   margin-bottom: 0.55em;
 }
 
@@ -172,7 +234,7 @@ html.dark .astro-code span {
   font-size: 0.84rem;
   line-height: 1.6;
   border: 1px solid var(--border-hairline);
-  border-radius: 0.375rem;
+  border-radius: 0.5rem;
   padding: 1rem 1.15rem;
   overflow-x: auto;
 }
@@ -189,12 +251,12 @@ html.dark .astro-code span {
   font-weight: 600;
   color: var(--ink-primary);
   background-color: var(--bg-surface);
-  padding: 0.625rem 0.75rem;
+  padding: 0.65rem 0.8rem;
   border-bottom: 1px solid var(--border-strong);
 }
 
 .editorial-prose td {
-  padding: 0.625rem 0.75rem;
+  padding: 0.65rem 0.8rem;
   border-bottom: 1px solid var(--border-hairline);
   vertical-align: top;
 }
@@ -203,8 +265,8 @@ html.dark .astro-code span {
   font-style: normal;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: 0.375rem;
-  padding: 0.875rem 1.125rem;
+  border-radius: 0.5rem;
+  padding: 0.9rem 1.15rem;
   color: var(--ink-secondary);
 }
 

@@ -4,7 +4,7 @@ import { ui } from '../i18n/ui';
 ---
 
 <BaseLayout lang="en" title="404 — Page Not Found" hideNavLinks={true}>
-  <section class="mx-auto max-w-2xl px-5 py-20 sm:px-8 sm:py-28">
+  <section class="mx-auto max-w-2xl px-5 py-24 sm:px-8 sm:py-32">
     <p class="font-mono text-sm font-medium text-[var(--accent)]">HTTP 404</p>
     <h1 class="mt-2 text-3xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-4xl">
       {ui.en.notFound.title} / {ui.vi.notFound.title}
@@ -16,13 +16,13 @@ import { ui } from '../i18n/ui';
     <div class="mt-8 flex flex-wrap gap-3">
       <a
         href="/en/"
-        class="rounded border border-[var(--accent)] bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white no-underline transition-colors hover:bg-[var(--accent-hover)]"
+        class="inline-flex min-h-11 items-center rounded-[var(--radius-control)] border border-[var(--accent)] bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-ink)] no-underline transition-colors hover:bg-[var(--accent-hover)]"
       >
         {ui.en.notFound.goEn}
       </a>
       <a
         href="/vi/"
-        class="rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-sm font-medium text-[var(--ink-primary)] no-underline transition-colors hover:border-[var(--accent)]"
+        class="inline-flex min-h-11 items-center rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-medium text-[var(--ink-primary)] no-underline transition-colors hover:border-[var(--accent)]"
       >
         {ui.vi.notFound.goVi}
       </a>

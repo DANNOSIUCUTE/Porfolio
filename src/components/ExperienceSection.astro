@@ -1,0 +1,79 @@
+---
+import type { Lang } from '../i18n/ui';
+import { ui } from '../i18n/ui';
+import { pickText, profile } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<section id="experience" class="scroll-mt-20 border-b border-[var(--border-hairline)] py-20 sm:py-24">
+  <div class="space-y-2">
+    <h2
+      class="font-bold tracking-[-0.025em] text-[var(--ink-primary)]"
+      style="font-size: clamp(1.75rem, 3vw, 2.125rem);"
+    >
+      {t.experienceSection.heading}
+    </h2>
+    <p class="max-w-2xl text-sm text-[var(--ink-secondary)] sm:text-base">
+      {t.experienceSection.lead}
+    </p>
+  </div>
+
+  <div class="mt-10 divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)]">
+    {
+      profile.experience.map((item) => (
+        <article class="grid grid-cols-1 gap-4 pt-8 md:grid-cols-12 md:gap-8">
+          <div class="space-y-1.5 md:col-span-3">
+            <p class="tabular-nums font-mono text-xs text-[var(--ink-muted)]">{item.period}</p>
+            <p class="text-xs text-[var(--ink-secondary)]">{item.company}</p>
+            {item.website && (
+              <p>
+                <a
+                  href={item.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono text-xs text-[var(--accent)] underline decoration-[var(--accent-border)] transition-colors hover:text-[var(--accent-hover)]"
+                >
+                  {item.website.replace(/^https?:\/\//, '')}
+                </a>
+              </p>
+            )}
+          </div>
+
+          <div class="space-y-3.5 md:col-span-9">
+            <div>
+              <h3 class="text-xl font-semibold tracking-tight text-[var(--ink-primary)]">
+                {pickText(item.role, lang)} — {item.projectTitle}
+              </h3>
+              <p class="mt-0.5 text-sm font-medium text-[var(--accent)]">
+                {pickText(item.scope, lang)}
+              </p>
+            </div>
+
+            <p class="max-w-[65ch] text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[0.95rem]">
+              {pickText(item.description, lang)}
+            </p>
+
+            <ul class="list-disc space-y-2 pl-4 text-sm leading-relaxed text-[var(--ink-secondary)] marker:text-[var(--border-strong)]">
+              {item.highlights.map((bullet) => (
+                <li>{pickText(bullet, lang)}</li>
+              ))}
+            </ul>
+
+            <p class="pt-1 font-mono text-xs text-[var(--ink-muted)]">
+              <span class="font-medium text-[var(--ink-secondary)]">
+                {t.experienceSection.techStackLabel}:
+              </span>{' '}
+              {item.techStack.join(' · ')}
+            </p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

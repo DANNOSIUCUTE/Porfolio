@@ -9,6 +9,7 @@ export interface ExperienceItem {
   role: BilingualText;
   company: string;
   projectTitle: string;
+  scope: BilingualText;
   period: string;
   website?: string;
   description: BilingualText;
@@ -21,23 +22,11 @@ export interface CertificationItem {
   title: string;
   issuer: string;
   status: 'in-progress' | 'completed' | 'planned';
-  progress?: {
-    completed: number;
-    total: number;
-  };
   period: BilingualText;
   summary: BilingualText;
   completedModules?: BilingualText[];
-  remainingModules?: BilingualText[];
   verifyUrl?: string;
   credlyBadgeId?: string;
-}
-
-export interface RepositoryItem {
-  name: string;
-  owner: string;
-  focus: BilingualText;
-  url: string;
 }
 
 export interface LanguageItem {
@@ -64,9 +53,19 @@ export const profile = {
     vi: 'Trần Lê Bảo Duy',
   } satisfies BilingualText,
 
-  roleTitle: {
-    en: 'IT Security Engineer · Cybersecurity Fresher · SOC Analyst',
-    vi: 'Chuyên viên Phân tích An ninh mạng · Kỹ sư An ninh thông tin',
+  headlineRole: {
+    en: 'IT Security Engineer',
+    vi: 'Kỹ sư An ninh thông tin',
+  } satisfies BilingualText,
+
+  headlineSubline: {
+    en: 'Cybersecurity · Detection Engineering · Security Research',
+    vi: 'An ninh mạng · Detection Engineering · Nghiên cứu bảo mật',
+  } satisfies BilingualText,
+
+  heroSummary: {
+    en: 'Building security tools, investigating threats, and engineering defensive solutions across web applications and systems.',
+    vi: 'Xây dựng công cụ bảo mật, phân tích mối đe dọa và triển khai giải pháp phòng thủ cho ứng dụng web và hệ thống.',
   } satisfies BilingualText,
 
   availability: {
@@ -74,34 +73,30 @@ export const profile = {
     vi: 'Sẵn sàng cho vị trí SOC Analyst & Kỹ sư An ninh thông tin',
   } satisfies BilingualText,
 
-  executiveSummary: {
-    en: 'Cybersecurity graduate with a background in Computer Networks and Telecommunications. Hands-on experience in security log analysis, network traffic analysis, web attack detection, and vulnerability assessment using ELK Stack, Wireshark, Nmap, OWASP ZAP, and Python across Windows/Linux environments. Seeking to develop expertise in SOC operations, security monitoring, threat detection, and incident response.',
-    vi: 'Cử nhân chuyên ngành Mạng máy tính & An toàn thông tin, có kinh nghiệm thực hành phân tích log, lưu lượng mạng, tấn công web và đánh giá lỗ hổng. Sử dụng tốt ELK Stack, Wireshark, Nmap, OWASP ZAP, Python trên môi trường Windows/Linux. Định hướng phát triển chuyên sâu trong vận hành SOC, giám sát an ninh và ứng phó sự cố.',
+  metaDescription: {
+    en: 'Cybersecurity portfolio of Tran Le Bao Duy — IT Security Engineer focused on SOC Operations, Detection Engineering, Web Application Security, and Security Research.',
+    vi: 'Portfolio an ninh mạng của Trần Lê Bảo Duy — Kỹ sư An ninh thông tin định hướng SOC Operations, Detection Engineering, bảo mật ứng dụng web và nghiên cứu bảo mật.',
   } satisfies BilingualText,
+
+  focusAreas: [
+    { en: 'Security Operations', vi: 'Vận hành SOC (Security Operations)' },
+    { en: 'Security Monitoring', vi: 'Giám sát an ninh (Security Monitoring)' },
+    { en: 'Web Application Security', vi: 'Bảo mật ứng dụng Web (AppSec)' },
+    { en: 'Detection Engineering', vi: 'Kỹ thuật phát hiện (Detection Engineering)' },
+  ] satisfies BilingualText[],
 
   location: {
     en: 'Ho Chi Minh City, Vietnam',
     vi: 'TP. Hồ Chí Minh, Việt Nam',
   } satisfies BilingualText,
 
-  targetRoleShort: {
-    en: 'SOC Analyst / IT Security Engineer',
-    vi: 'SOC Analyst / Kỹ sư An ninh thông tin',
-  } satisfies BilingualText,
-
-  activeTrackShort: {
+  certificationShort: {
     en: 'Google Cybersecurity (v.2) · Certified',
     vi: 'Google Cybersecurity (v.2) · Đã hoàn thành',
   } satisfies BilingualText,
 
-  focusShort: {
-    en: 'ELK SIEM, Web AppSec, ML Detection',
-    vi: 'ELK SIEM, Web AppSec, ML Detection',
-  } satisfies BilingualText,
-
+  // Email kept public for recruiters; phone number intentionally kept inside CV PDFs only (OPSEC).
   email: 'baoduytranle1201@gmail.com',
-  phoneRaw: '0383640250',
-  phoneDisplay: '0383 640 250',
 
   cvPaths: {
     en: '/cv/CV-EN.pdf',
@@ -121,32 +116,36 @@ export const profile = {
     {
       role: {
         en: 'IT Intern',
-        vi: 'Thực tập sinh IT & Bảo mật Web',
+        vi: 'Thực tập sinh IT',
       },
       company: 'CB Centres',
       projectTitle: 'EHUB CBCentres',
+      scope: {
+        en: 'Web Development & Application Security',
+        vi: 'Phát triển Web & Kiểm thử bảo mật ứng dụng',
+      },
       period: '07/2026 — 09/2026',
       website: 'https://ehubcbcentres.com',
       description: {
-        en: 'CBCentres is a foreign language education and training company. Contributed to the development, maintenance, and web application security testing of the EHUB CBCentres digital learning platform for English learners.',
-        vi: 'Nền tảng học tập trực tuyến dành cho người học tiếng Anh tại CB Centres, cung cấp tài liệu học tập, bài tập, đề thi thử và các chức năng quản lý quá trình học tập của học viên.',
+        en: 'Contributed to the development, maintenance, and web application security testing of the EHUB CBCentres online English learning platform.',
+        vi: 'Tham gia phát triển, bảo trì và kiểm thử bảo mật ứng dụng web cho nền tảng học tiếng Anh trực tuyến EHUB CBCentres.',
       },
       highlights: [
         {
           en: 'Performed web application security testing using OWASP ZAP combined with manual testing techniques.',
-          vi: 'Thực hiện kiểm thử bảo mật ứng dụng web bằng OWASP ZAP kết hợp các phương pháp kiểm thử thủ công.',
+          vi: 'Thực hiện kiểm thử bảo mật ứng dụng web bằng OWASP ZAP kết hợp kiểm thử thủ công.',
         },
         {
           en: 'Analyzed HTTP requests and responses to investigate potential XSS, SQL Injection, and input validation vulnerabilities.',
-          vi: 'Phân tích HTTP Request và Response nhằm điều tra các nguy cơ XSS, SQL Injection và lỗ hổng trong cơ chế kiểm tra dữ liệu đầu vào.',
+          vi: 'Phân tích HTTP Request/Response để điều tra nguy cơ XSS, SQL Injection và lỗ hổng kiểm tra dữ liệu đầu vào.',
         },
         {
           en: 'Validated security findings to distinguish True Positives from False Positives and documented confirmed issues.',
-          vi: 'Xác minh các phát hiện bảo mật, phân biệt lỗ hổng thực tế (True Positive) và cảnh báo sai (False Positive), đồng thời ghi nhận các vấn đề đã được xác nhận.',
+          vi: 'Xác minh phát hiện bảo mật (True Positive / False Positive) và lập tài liệu ghi nhận các vấn đề đã xác nhận.',
         },
         {
           en: 'Collaborated with the development team to investigate application issues and support security improvements.',
-          vi: 'Phối hợp với nhóm phát triển để điều tra sự cố ứng dụng và hỗ trợ cải thiện bảo mật.',
+          vi: 'Phối hợp với đội phát triển điều tra sự cố ứng dụng và hỗ trợ cải thiện bảo mật.',
         },
         {
           en: 'Integrated frontend components with existing backend services and APIs.',
@@ -168,8 +167,8 @@ export const profile = {
         vi: 'Hoàn thành — 2026 (9/9 Học phần)',
       },
       summary: {
-        en: 'Completed all 9 courses of the Google Cybersecurity program covering risk management, TCP/IP networks, Linux & SQL log querying, threat/vulnerability management, SIEM detection, incident response, and Python automation.',
-        vi: 'Đã hoàn thành toàn bộ 9/9 học phần của chương trình Google Cybersecurity gồm quản trị rủi ro, an toàn mạng TCP/IP, truy vấn Linux & SQL, quản lý lỗ hổng, phát hiện trên SIEM, ứng phó sự cố và tự động hóa bằng Python.',
+        en: 'Completed all 9 courses covering risk management, TCP/IP networks, Linux & SQL log querying, threat/vulnerability management, SIEM detection, incident response, and Python automation.',
+        vi: 'Hoàn thành toàn bộ 9/9 học phần về quản trị rủi ro, an toàn mạng TCP/IP, truy vấn Linux & SQL, quản lý lỗ hổng, phát hiện trên SIEM, ứng phó sự cố và tự động hóa bằng Python.',
       },
       verifyUrl: 'https://www.credly.com/badges/0f7d71f7-6e21-4e92-a395-e627887535c3/public_url',
       credlyBadgeId: '0f7d71f7-6e21-4e92-a395-e627887535c3',
@@ -191,12 +190,12 @@ export const profile = {
       issuer: 'IELTS',
       status: 'completed',
       period: {
-        en: '2022',
-        vi: '2022',
+        en: 'Test year: 2022',
+        vi: 'Năm thi: 2022',
       },
       summary: {
-        en: 'Proficient technical reading, incident reporting, and cross-team communication in English.',
-        vi: 'Đáp ứng tốt khả năng đọc tài liệu kỹ thuật, viết báo cáo sự cố và trao đổi chuyên môn bằng tiếng Anh.',
+        en: 'Demonstrated proficiency in technical reading, incident reporting, and English communication (note: test taken in 2022).',
+        vi: 'Đáp ứng tốt việc đọc tài liệu kỹ thuật, viết báo cáo sự cố và trao đổi bằng tiếng Anh (kỳ thi năm 2022).',
       },
     },
     {
@@ -205,11 +204,11 @@ export const profile = {
       issuer: 'Cambridge Assessment English',
       status: 'completed',
       period: {
-        en: '2019',
-        vi: '2019',
+        en: 'Earned: 2019',
+        vi: 'Năm cấp: 2019',
       },
       summary: {
-        en: 'Upper-intermediate English proficiency certification.',
+        en: 'Upper-intermediate English language certification.',
         vi: 'Chứng chỉ tiếng Anh trình độ B2.',
       },
     },
@@ -240,45 +239,6 @@ export const profile = {
       vi: 'Tinh thần trách nhiệm và chủ động học hỏi công nghệ mới',
     },
   ] as BilingualText[],
-
-  repositories: [
-    {
-      name: 'GitHub Profile',
-      owner: '@DANNOSIUCUTE',
-      focus: {
-        en: 'Personal repositories, ML web security tooling, and coursework projects',
-        vi: 'Trang GitHub cá nhân lưu trữ mã nguồn công cụ phát hiện và dự án học thuật',
-      },
-      url: 'https://github.com/DANNOSIUCUTE',
-    },
-    {
-      name: 'PDF-Steganography-Suite-v2',
-      owner: 'DANNOSIUCUTE/PDF-Steganography-Suite-v2',
-      focus: {
-        en: 'ISO 32000-1 PDF vault (Argon2id / AES-256-GCM) & 11-rule DFIR forensic scanner',
-        vi: 'Bộ công cụ giấu tin PDF chuẩn ISO 32000-1 (Argon2id / AES-256-GCM) & 11 DFIR detection rules',
-      },
-      url: 'https://github.com/DANNOSIUCUTE/PDF-Steganography-Suite-v2',
-    },
-    {
-      name: 'DannoIDS',
-      owner: 'DANNOSIUCUTE/DannoIDS',
-      focus: {
-        en: 'Real-time ML Web Application IDS (LightGBM, 30-feature parser, Nginx WAF)',
-        vi: 'Hệ thống Web IDS thời gian thực ứng dụng LightGBM và bộ phân tích 30 đặc trưng',
-      },
-      url: 'https://github.com/DANNOSIUCUTE/DannoIDS',
-    },
-    {
-      name: 'WebBased-Remote-Control',
-      owner: 'RINz-HCMUS/WebBased-Remote-Control',
-      focus: {
-        en: 'Academic C# (.NET 8) SignalR RAT for C2 & Windows API security research',
-        vi: 'Đồ án RAT nền web C# (.NET 8) phục vụ nghiên cứu giao tiếp C2 & Windows API',
-      },
-      url: 'https://github.com/RINz-HCMUS/WebBased-Remote-Control',
-    },
-  ] as RepositoryItem[],
 
   skillDomains: [
     {
@@ -359,7 +319,7 @@ export const profile = {
         vi: 'Trường Đại học Khoa học Tự nhiên — ĐHQG TP.HCM',
       },
       degree: {
-        en: 'Bachelor of IT — Computer Networks and Telecommunications (Cybersecurity Orientation)',
+        en: 'Bachelor of Information Technology — Computer Networks and Telecommunications (Cybersecurity Orientation)',
         vi: 'Cử nhân Công nghệ thông tin — Chuyên ngành Mạng máy tính viễn thông (Định hướng An toàn thông tin)',
       },
       period: '2022 — 2026',

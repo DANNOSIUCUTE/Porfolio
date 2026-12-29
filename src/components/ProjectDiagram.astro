@@ -1,0 +1,322 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  slugKey: string;
+  lang: Lang;
+  class?: string;
+}
+
+const { slugKey, lang, class: extraClass = '' } = Astro.props;
+
+const labels: Record<string, { en: string; vi: string }> = {
+  'pdf-steganography-suite-v2': {
+    en: 'PDF Steganography Suite v2 architecture: ISO 32000-1 PieceInfo encrypted vault and 11-rule DFIR forensic scanner',
+    vi: 'Sơ đồ kiến trúc PDF Steganography Suite v2: kho giấu tin chuẩn ISO 32000-1 và bộ quét pháp y 11 DFIR rules',
+  },
+  'danno-ids': {
+    en: 'DannoIDS 4-stage pipeline: Zero-Trust normalization, 30-feature LightGBM classifier, and Nginx WAF mitigation',
+    vi: 'Sơ đồ pipeline 4 giai đoạn của DannoIDS: chuẩn hóa Zero-Trust, LightGBM 30 đặc trưng và chặn Nginx WAF',
+  },
+  'web-based-remote-control': {
+    en: 'Web-Based Remote Control architecture: SignalR Hub-Spoke WebSocket channel and SOC telemetry detection layer',
+    vi: 'Sơ đồ kiến trúc Web-Based Remote Control: mô hình Hub-Spoke SignalR WebSocket và lớp phát hiện telemetry SOC',
+  },
+};
+
+const altText = labels[slugKey]?.[lang] ?? 'System architecture diagram';
+---
+
+<div
+  class:list={[
+    'overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3',
+    extraClass,
+  ]}
+>
+  {
+    slugKey === 'pdf-steganography-suite-v2' && (
+      <svg
+        viewBox="0 0 560 300"
+        class="h-auto w-full"
+        role="img"
+        aria-label={altText}
+      >
+        <defs>
+          <marker id="arr-pdf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--accent)" />
+          </marker>
+          <marker id="arr-muted-pdf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--ink-muted)" />
+          </marker>
+        </defs>
+
+        {/* Subtle grid dots */}
+        <pattern id="grid-pdf" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="0.8" fill="var(--border-hairline)" />
+        </pattern>
+        <rect width="560" height="300" fill="url(#grid-pdf)" opacity="0.6" />
+
+        {/* Header labels */}
+        <text x="24" y="28" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10.5" font-weight="500">
+          RED TEAM · ENCRYPTED VAULT
+        </text>
+        <text x="312" y="28" fill="var(--accent)" font-family="var(--font-mono)" font-size="10.5" font-weight="500">
+          BLUE TEAM · DFIR SCANNER
+        </text>
+
+        {/* Left track: Vault */}
+        <rect x="24" y="42" width="222" height="58" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1" />
+        <text x="40" y="65" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="12.5" font-weight="600">
+          Payload + Passphrase
+        </text>
+        <text x="40" y="84" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">
+          Argon2id + HKDF-SHA256
+        </text>
+
+        <line x1="135" y1="100" x2="135" y2="122" stroke="var(--ink-muted)" stroke-width="1.3" marker-end="url(#arr-muted-pdf)" />
+
+        <rect x="24" y="124" width="222" height="58" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1" />
+        <text x="40" y="147" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="12.5" font-weight="600">
+          AES-256-GCM Sharding
+        </text>
+        <text x="40" y="166" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">
+          SHA-256 · UUID · Bounded zlib
+        </text>
+
+        <line x1="135" y1="182" x2="135" y2="204" stroke="var(--ink-muted)" stroke-width="1.3" marker-end="url(#arr-muted-pdf)" />
+
+        <rect x="24" y="206" width="222" height="66" rx="8" fill="var(--bg-surface)" stroke="var(--accent-border)" stroke-width="1.2" />
+        <text x="40" y="230" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="12.5" font-weight="600">
+          ISO 32000-1 /PieceInfo
+        </text>
+        <text x="40" y="249" fill="var(--accent)" font-family="var(--font-mono)" font-size="10">
+          Hard Delete + Clean Rewrite
+        </text>
+        <text x="40" y="263" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">
+          pikepdf / libqpdf
+        </text>
+
+        {/* Bridge arrow to Scanner */}
+        <line x1="246" y1="238" x2="306" y2="152" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-pdf)" />
+        <text x="255" y="182" fill="var(--accent)" font-family="var(--font-mono)" font-size="9">
+          .pdf
+        </text>
+
+        {/* Right track: DFIR Scanner */}
+        <rect x="312" y="42" width="224" height="66" rx="8" fill="var(--bg-surface)" stroke="var(--accent-border)" stroke-width="1.2" />
+        <text x="328" y="66" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="12.5" font-weight="600">
+          Structural &amp; Raw Inspection
+        </text>
+        <text x="328" y="85" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">
+          %%EOF · /Root · Orphan Objects
+        </text>
+        <text x="328" y="99" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">
+          libqpdf warnings + Entropy
+        </text>
+
+        <line x1="424" y1="108" x2="424" y2="128" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#arr-pdf)" />
+
+        <rect x="312" y="130" width="224" height="58" rx="8" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.2" />
+        <text x="328" y="153" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="12.5" font-weight="600">
+          11 DFIR Detection Rules
+        </text>
+        <text x="328" y="172" fill="var(--accent)" font-family="var(--font-mono)" font-size="10">
+          Risk Score: 0 – 100
+        </text>
+
+        <line x1="424" y1="188" x2="424" y2="208" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#arr-pdf)" />
+
+        <rect x="312" y="210" width="224" height="62" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1" />
+        <text x="328" y="233" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="12.5" font-weight="600">
+          CLI · PySide6 GUI · Report
+        </text>
+        <text x="328" y="253" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">
+          JSON / Markdown / pytest
+        </text>
+      </svg>
+    )
+  }
+
+  {
+    slugKey === 'danno-ids' && (
+      <svg
+        viewBox="0 0 560 300"
+        class="h-auto w-full"
+        role="img"
+        aria-label={altText}
+      >
+        <defs>
+          <marker id="arr-ids" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--accent)" />
+          </marker>
+        </defs>
+        <pattern id="grid-ids" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="0.8" fill="var(--border-hairline)" />
+        </pattern>
+        <rect width="560" height="300" fill="url(#grid-ids)" opacity="0.6" />
+
+        <text x="24" y="28" fill="var(--accent)" font-family="var(--font-mono)" font-size="10.5" font-weight="500">
+          REAL-TIME 4-STAGE DETECTION PIPELINE
+        </text>
+
+        {/* Row 1: Stage 1 -> Stage 2 */}
+        <rect x="24" y="46" width="236" height="80" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1" />
+        <text x="40" y="69" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">
+          STAGE 1 · NORMALIZATION
+        </text>
+        <text x="40" y="92" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="13" font-weight="600">
+          Zero-Trust Request Parser
+        </text>
+        <text x="40" y="112" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">
+          URL · HTTP · cURL · Access Log
+        </text>
+
+        <line x1="260" y1="86" x2="296" y2="86" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr-ids)" />
+
+        <rect x="300" y="46" width="236" height="80" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1" />
+        <text x="316" y="69" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">
+          STAGE 2 · FEATURES
+        </text>
+        <text x="316" y="92" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="13" font-weight="600">
+          30-Feature Matrix
+        </text>
+        <text x="316" y="112" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">
+          Lexical · Entropy · Obfuscation
+        </text>
+
+        {/* Vertical connector Stage 2 -> Stage 3 */}
+        <path d="M 418 126 L 418 150 L 142 150 L 142 170" fill="none" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr-ids)" />
+
+        {/* Row 2: Stage 3 -> Stage 4 */}
+        <rect x="24" y="174" width="236" height="90" rx="8" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.3" />
+        <text x="40" y="197" fill="var(--accent)" font-family="var(--font-mono)" font-size="10">
+          STAGE 3 · ML INFERENCE
+        </text>
+        <text x="40" y="220" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="13" font-weight="600">
+          LightGBM · 6 Classes
+        </text>
+        <text x="40" y="241" fill="var(--accent)" font-family="var(--font-mono)" font-size="10" font-weight="500">
+          98.06% acc · 0.9586 F1
+        </text>
+        <text x="40" y="255" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">
+          &lt;0.85 ms / req · pred_contrib
+        </text>
+
+        <line x1="260" y1="219" x2="296" y2="219" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr-ids)" />
+
+        <rect x="300" y="174" width="236" height="90" rx="8" fill="var(--bg-surface)" stroke="var(--accent-border)" stroke-width="1.2" />
+        <text x="316" y="197" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">
+          STAGE 4 · MITIGATION
+        </text>
+        <text x="316" y="220" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="13" font-weight="600">
+          60s IP Tracker &amp; WAF
+        </text>
+        <text x="316" y="241" fill="var(--ink-secondary)" font-family="var(--font-mono)" font-size="9.5">
+          nginx_blocklist.conf (Risk &gt;= 70)
+        </text>
+        <text x="316" y="255" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">
+          /api/auth_request · Webhooks
+        </text>
+      </svg>
+    )
+  }
+
+  {
+    slugKey === 'web-based-remote-control' && (
+      <svg
+        viewBox="0 0 560 300"
+        class="h-auto w-full"
+        role="img"
+        aria-label={altText}
+      >
+        <defs>
+          <marker id="arr-rat" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--accent)" />
+          </marker>
+          <marker id="arr-muted-rat" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--ink-muted)" />
+          </marker>
+        </defs>
+        <pattern id="grid-rat" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="0.8" fill="var(--border-hairline)" />
+        </pattern>
+        <rect width="560" height="300" fill="url(#grid-rat)" opacity="0.6" />
+
+        <text x="24" y="28" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10.5" font-weight="500">
+          HUB-SPOKE SIGNALR ARCHITECTURE (RESEARCH)
+        </text>
+
+        {/* Browser node */}
+        <rect x="24" y="54" width="142" height="92" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1" />
+        <text x="40" y="80" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="12.5" font-weight="600">
+          Web Dashboard
+        </text>
+        <text x="40" y="100" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">
+          Browser Control UI
+        </text>
+        <text x="40" y="116" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">
+          Process · Shell · Files
+        </text>
+        <text x="40" y="132" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">
+          Screen · Webcam
+        </text>
+
+        <line x1="166" y1="100" x2="204" y2="100" stroke="var(--ink-muted)" stroke-width="1.3" marker-start="url(#arr-muted-rat)" marker-end="url(#arr-muted-rat)" />
+        <text x="171" y="90" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9">
+          WSS
+        </text>
+
+        {/* Central Hub */}
+        <rect x="208" y="54" width="144" height="92" rx="8" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.3" />
+        <text x="224" y="80" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="12.5" font-weight="600">
+          ASP.NET Core Hub
+        </text>
+        <text x="224" y="100" fill="var(--accent)" font-family="var(--font-mono)" font-size="9.5">
+          SignalR WebSockets
+        </text>
+        <text x="224" y="116" fill="var(--ink-secondary)" font-family="var(--font-mono)" font-size="9.5">
+          ConcurrentDictionary
+        </text>
+        <text x="224" y="132" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">
+          10s HB · 60s timeout
+        </text>
+
+        <line x1="352" y1="100" x2="390" y2="100" stroke="var(--accent)" stroke-width="1.3" marker-start="url(#arr-rat)" marker-end="url(#arr-rat)" />
+        <text x="357" y="90" fill="var(--accent)" font-family="var(--font-mono)" font-size="9">
+          C2
+        </text>
+
+        {/* Endpoint Agent */}
+        <rect x="394" y="54" width="142" height="92" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1" />
+        <text x="410" y="80" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="12.5" font-weight="600">
+          .NET 8 Agent
+        </text>
+        <text x="410" y="100" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">
+          Windows API P/Invoke
+        </text>
+        <text x="410" y="116" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">
+          user32.dll · GDI+
+        </text>
+        <text x="410" y="132" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">
+          DirectShow STA
+        </text>
+
+        {/* Telemetry arrows down to SOC layer */}
+        <line x1="280" y1="146" x2="280" y2="188" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-rat)" />
+        <line x1="465" y1="146" x2="465" y2="188" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-rat)" />
+
+        {/* Defensive SOC Detection Layer */}
+        <rect x="24" y="192" width="512" height="80" rx="8" fill="var(--bg-surface)" stroke="var(--accent-border)" stroke-width="1.2" />
+        <text x="40" y="216" fill="var(--accent)" font-family="var(--font-mono)" font-size="10" font-weight="500">
+          DEFENSIVE TELEMETRY &amp; SOC DETECTION INDICATORS
+        </text>
+        <text x="40" y="239" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="12" font-weight="600">
+          Network Beaconing · Hidden Shell Spawns · API Polling
+        </text>
+        <text x="40" y="258" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">
+          Zeek / Proxy 10s WS periodicity · Sysmon EID 1 (CreateNoWindow) · GetAsyncKeyState 10ms
+        </text>
+      </svg>
+    )
+  }
+</div>

@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  site: 'https://porfolio-black-two.vercel.app',
   output: 'static',
   vite: {
     plugins: [tailwindcss()],

@@ -123,11 +123,51 @@
     });
   }
 
+  function initScrollSpy() {
+    var sections = document.querySelectorAll('main section[id]');
+    var navLinks = document.querySelectorAll('header nav a[href*="#"]');
+    if (!sections.length || !navLinks.length || !('IntersectionObserver' in window)) {
+      return;
+    }
+
+    var setActive = function (id) {
+      navLinks.forEach(function (link) {
+        var href = link.getAttribute('href') || '';
+        var hashIdx = href.indexOf('#');
+        var targetId = hashIdx !== -1 ? href.slice(hashIdx + 1) : '';
+        if (targetId === id) {
+          link.setAttribute('data-active', 'true');
+        } else {
+          link.removeAttribute('data-active');
+        }
+      });
+    };
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: '-28% 0px -60% 0px',
+        threshold: 0,
+      }
+    );
+
+    sections.forEach(function (section) {
+      observer.observe(section);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initThemeToggle();
     initCopyEmail();
     initReportFilters();
     initMobileMenu();
     initBackToTop();
+    initScrollSpy();
   });
 })();

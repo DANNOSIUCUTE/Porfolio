@@ -1,0 +1,41 @@
+---
+import type { Lang } from '../i18n/ui';
+import { ui } from '../i18n/ui';
+import { pickText, profile } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<section id="skills" class="scroll-mt-20 border-b border-[var(--border-hairline)] py-20 sm:py-24">
+  <div class="space-y-2">
+    <h2
+      class="font-bold tracking-[-0.025em] text-[var(--ink-primary)]"
+      style="font-size: clamp(1.75rem, 3vw, 2.125rem);"
+    >
+      {t.skillsSection.heading}
+    </h2>
+    <p class="max-w-2xl text-sm text-[var(--ink-secondary)] sm:text-base">
+      {t.skillsSection.lead}
+    </p>
+  </div>
+
+  <dl class="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 border-t border-[var(--border-hairline)] pt-8 md:grid-cols-2 lg:grid-cols-3">
+    {
+      profile.skillDomains.map((group) => (
+        <div class="space-y-2.5 border-b border-[var(--border-hairline)] pb-6">
+          <dt class="text-base font-semibold tracking-tight text-[var(--ink-primary)]">
+            {pickText(group.domain, lang)}
+          </dt>
+          <dd class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+            {group.items.join(' · ')}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
